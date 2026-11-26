@@ -1,0 +1,126 @@
+kijoru@kijoru-pc:~/crazyflie_ws$ ros2 run crazyflie_sensors nodo_sensores
+[INFO] [1795707879.844898210] [nodo_maestro]: Nodo maestro iniciado
+[INFO] [1795707879.846114564] [nodo_maestro]: DIAGNOSTICO TECLADO: stdin.isatty() = True
+
+========== NODO MAESTRO ==========
+
+ESPACIO : Despegar
+E       : Iniciar exploracion
+0       : Detener exploracion
+L       : Aterrizar
+Q       : Parada y aterrizaje controlado
+CTRL+C  : Cierre controlado
+
+==================================
+
+[INFO] [1795707879.847286506] [nodo_maestro]: TECLADO ACTIVO. Esperando pulsaciones...
+[INFO] [1795707879.900222165] [nodo_maestro]: RX sensores_raw: [32766, 32766, 32766, 337, 32766] mm | TX sensores: array('f', [32766.0, 32766.0, 32766.0, 337.0, 32766.0]) mm | Mensajes recibidos: 1
+[INFO] [1795707881.011570790] [nodo_maestro]: RX sensores_raw: [32766, 497, 32766, 334, 32766] mm | TX sensores: array('f', [32766.0, 497.0, 32766.0, 334.0, 32766.0]) mm | Mensajes recibidos: 13
+[INFO] [1795707882.015414096] [nodo_maestro]: RX sensores_raw: [32766, 458, 32766, 334, 32766] mm | TX sensores: array('f', [32766.0, 458.0, 32766.0, 334.0, 32766.0]) mm | Mensajes recibidos: 23
+[INFO] [1795707883.022394757] [nodo_maestro]: RX sensores_raw: [1311, 513, 32766, 342, 32766] mm | TX sensores: array('f', [1311.0, 513.0, 32766.0, 342.0, 32766.0]) mm | Mensajes recibidos: 33
+[INFO] [1795707884.133307368] [nodo_maestro]: RX sensores_raw: [32766, 513, 32766, 339, 32766] mm | TX sensores: array('f', [32766.0, 513.0, 32766.0, 339.0, 32766.0]) mm | Mensajes recibidos: 44
+[INFO] [1795707885.184992716] [nodo_maestro]: RX sensores_raw: [1178, 32766, 32766, 337, 32766] mm | TX sensores: array('f', [1178.0, 32766.0, 32766.0, 337.0, 32766.0]) mm | Mensajes recibidos: 55
+[INFO] [1795707886.296690766] [nodo_maestro]: RX sensores_raw: [1218, 515, 32766, 337, 32766] mm | TX sensores: array('f', [1218.0, 515.0, 32766.0, 337.0, 32766.0]) mm | Mensajes recibidos: 66
+[INFO] [1795707887.407718177] [nodo_maestro]: RX sensores_raw: [1236, 483, 32766, 339, 32766] mm | TX sensores: array('f', [1236.0, 483.0, 32766.0, 339.0, 32766.0]) mm | Mensajes recibidos: 77
+[INFO] [1795707888.519688351] [nodo_maestro]: RX sensores_raw: [32766, 509, 32766, 338, 32766] mm | TX sensores: array('f', [32766.0, 509.0, 32766.0, 338.0, 32766.0]) mm | Mensajes recibidos: 88
+[INFO] [1795707889.631075871] [nodo_maestro]: RX sensores_raw: [32766, 493, 32766, 338, 32766] mm | TX sensores: array('f', [32766.0, 493.0, 32766.0, 338.0, 32766.0]) mm | Mensajes recibidos: 99
+[INFO] [1795707890.681979830] [nodo_maestro]: RX sensores_raw: [32766, 516, 32766, 338, 32766] mm | TX sensores: array('f', [32766.0, 516.0, 32766.0, 338.0, 32766.0]) mm | Mensajes recibidos: 110
+[INFO] [1795707891.682631875] [nodo_maestro]: RX sensores_raw: [32766, 492, 32766, 341, 32766] mm | TX sensores: array('f', [32766.0, 492.0, 32766.0, 341.0, 32766.0]) mm | Mensajes recibidos: 120
+[INFO] [1795707892.692708830] [nodo_maestro]: RX sensores_raw: [32766, 32766, 32766, 338, 32766] mm | TX sensores: array('f', [32766.0, 32766.0, 32766.0, 338.0, 32766.0]) mm | Mensajes recibidos: 130
+[INFO] [1795707893.804079381] [nodo_maestro]: RX sensores_raw: [32766, 509, 32766, 337, 32766] mm | TX sensores: array('f', [32766.0, 509.0, 32766.0, 337.0, 32766.0]) mm | Mensajes recibidos: 141
+[INFO] [1795707894.804180893] [nodo_maestro]: RX sensores_raw: [1306, 528, 32766, 340, 32766] mm | TX sensores: array('f', [1306.0, 528.0, 32766.0, 340.0, 32766.0]) mm | Mensajes recibidos: 151
+[INFO] [1795707895.814564048] [nodo_maestro]: RX sensores_raw: [32766, 522, 32766, 337, 32766] mm | TX sensores: array('f', [32766.0, 522.0, 32766.0, 337.0, 32766.0]) mm | Mensajes recibidos: 161
+[INFO] [1795707896.814833150] [nodo_maestro]: RX sensores_raw: [32766, 514, 32766, 341, 32766] mm | TX sensores: array('f', [32766.0, 514.0, 32766.0, 341.0, 32766.0]) mm | Mensajes recibidos: 171
+[INFO] [1795707897.824691889] [nodo_maestro]: RX sensores_raw: [32766, 32766, 32766, 337, 32766] mm | TX sensores: array('f', [32766.0, 32766.0, 32766.0, 337.0, 32766.0]) mm | Mensajes recibidos: 181
+[INFO] [1795707898.875611769] [nodo_maestro]: RX sensores_raw: [32766, 588, 32766, 341, 32766] mm | TX sensores: array('f', [32766.0, 588.0, 32766.0, 341.0, 32766.0]) mm | Mensajes recibidos: 192
+[INFO] [1795707899.875795401] [nodo_maestro]: RX sensores_raw: [32766, 519, 32766, 341, 32766] mm | TX sensores: array('f', [32766.0, 519.0, 32766.0, 341.0, 32766.0]) mm | Mensajes recibidos: 202
+[INFO] [1795707900.986685946] [nodo_maestro]: RX sensores_raw: [1169, 32766, 32766, 336, 32766] mm | TX sensores: array('f', [1169.0, 32766.0, 32766.0, 336.0, 32766.0]) mm | Mensajes recibidos: 213
+[INFO] [1795707901.160970131] [nodo_maestro]: TECLA RECIBIDA: ' '
+[INFO] [1795707901.162160020] [nodo_maestro]: ACCION: DESPEGAR
+[INFO] [1795707901.163581183] [nodo_maestro]: Solicitando despegue...
+[INFO] [1795707902.009886869] [nodo_maestro]: RX sensores_raw: [32766, 32766, 32766, 341, 32766] mm | TX sensores: array('f', [32766.0, 32766.0, 32766.0, 341.0, 32766.0]) mm | Mensajes recibidos: 223
+[INFO] [1795707903.010033770] [nodo_maestro]: RX sensores_raw: [32766, 32766, 32766, 341, 32766] mm | TX sensores: array('f', [32766.0, 32766.0, 32766.0, 341.0, 32766.0]) mm | Mensajes recibidos: 233
+[INFO] [1795707904.121103567] [nodo_maestro]: RX sensores_raw: [1583, 32766, 32766, 245, 32766] mm | TX sensores: array('f', [1583.0, 32766.0, 32766.0, 245.0, 32766.0]) mm | Mensajes recibidos: 244
+[INFO] [1795707905.123174052] [nodo_maestro]: RX sensores_raw: [1635, 32766, 32766, 368, 32766] mm | TX sensores: array('f', [1635.0, 32766.0, 32766.0, 368.0, 32766.0]) mm | Mensajes recibidos: 254
+[INFO] [1795707905.439151135] [nodo_maestro]: P1 ha aceptado la solicitud de despegue: MotionCommander ha completado la orden de despegue.
+[INFO] [1795707905.440304434] [nodo_maestro]: Pulsa E cuando quieras iniciar la exploracion.
+[INFO] [1795707906.197131614] [nodo_maestro]: RX sensores_raw: [1717, 32766, 32766, 313, 32766] mm | TX sensores: array('f', [1717.0, 32766.0, 32766.0, 313.0, 32766.0]) mm | Mensajes recibidos: 265
+[INFO] [1795707907.308145059] [nodo_maestro]: RX sensores_raw: [1718, 2152, 32766, 263, 32766] mm | TX sensores: array('f', [1718.0, 2152.0, 32766.0, 263.0, 32766.0]) mm | Mensajes recibidos: 276
+[INFO] [1795707908.368826356] [nodo_maestro]: RX sensores_raw: [1777, 2101, 32766, 268, 32766] mm | TX sensores: array('f', [1777.0, 2101.0, 32766.0, 268.0, 32766.0]) mm | Mensajes recibidos: 287
+[INFO] [1795707909.418955212] [nodo_maestro]: RX sensores_raw: [1738, 2154, 32766, 277, 32766] mm | TX sensores: array('f', [1738.0, 2154.0, 32766.0, 277.0, 32766.0]) mm | Mensajes recibidos: 297
+[INFO] [1795707910.479807311] [nodo_maestro]: RX sensores_raw: [1737, 2128, 32766, 280, 32766] mm | TX sensores: array('f', [1737.0, 2128.0, 32766.0, 280.0, 32766.0]) mm | Mensajes recibidos: 308
+[INFO] [1795707911.591554591] [nodo_maestro]: RX sensores_raw: [1735, 2130, 32766, 287, 32766] mm | TX sensores: array('f', [1735.0, 2130.0, 32766.0, 287.0, 32766.0]) mm | Mensajes recibidos: 319
+[INFO] [1795707912.510972438] [nodo_maestro]: TECLA RECIBIDA: 'E'
+[INFO] [1795707912.512707552] [nodo_maestro]: ACCION: INICIAR EXPLORACION
+[INFO] [1795707912.514494759] [nodo_maestro]: TX /crazyflie/orden_nodos: INICIAR_SLAM
+[INFO] [1795707912.516274285] [nodo_maestro]: TX /crazyflie/estado_mision: 1
+[INFO] [1795707912.517932448] [nodo_maestro]: EXPLORACION ACTIVADA: P2 ha enviado las ordenes a P3 y SLAM.
+[INFO] [1795707912.693424677] [nodo_maestro]: RX sensores_raw: [1770, 2093, 32766, 281, 32766] mm | TX sensores: array('f', [1770.0, 2093.0, 32766.0, 281.0, 32766.0]) mm | Mensajes recibidos: 330
+[INFO] [1795707913.702790701] [nodo_maestro]: RX sensores_raw: [1740, 2097, 32766, 277, 32766] mm | TX sensores: array('f', [1740.0, 2097.0, 32766.0, 277.0, 32766.0]) mm | Mensajes recibidos: 340
+[INFO] [1795707914.814127385] [nodo_maestro]: RX sensores_raw: [1706, 2149, 32766, 252, 32766] mm | TX sensores: array('f', [1706.0, 2149.0, 32766.0, 252.0, 32766.0]) mm | Mensajes recibidos: 351
+[INFO] [1795707915.865357657] [nodo_maestro]: RX sensores_raw: [1695, 32766, 32766, 231, 32766] mm | TX sensores: array('f', [1695.0, 32766.0, 32766.0, 231.0, 32766.0]) mm | Mensajes recibidos: 362
+[INFO] [1795707916.976091576] [nodo_maestro]: RX sensores_raw: [1747, 2129, 32766, 228, 32766] mm | TX sensores: array('f', [1747.0, 2129.0, 32766.0, 228.0, 32766.0]) mm | Mensajes recibidos: 373
+[INFO] [1795707917.977266571] [nodo_maestro]: RX sensores_raw: [1763, 2069, 32766, 209, 32766] mm | TX sensores: array('f', [1763.0, 2069.0, 32766.0, 209.0, 32766.0]) mm | Mensajes recibidos: 383
+[INFO] [1795707919.088591524] [nodo_maestro]: RX sensores_raw: [1764, 2115, 32766, 218, 32766] mm | TX sensores: array('f', [1764.0, 2115.0, 32766.0, 218.0, 32766.0]) mm | Mensajes recibidos: 394
+[INFO] [1795707920.097602606] [nodo_maestro]: RX sensores_raw: [1755, 1988, 32766, 216, 32766] mm | TX sensores: array('f', [1755.0, 1988.0, 32766.0, 216.0, 32766.0]) mm | Mensajes recibidos: 404
+[INFO] [1795707921.102030453] [nodo_maestro]: RX sensores_raw: [1783, 1992, 32766, 187, 32766] mm | TX sensores: array('f', [1783.0, 1992.0, 32766.0, 187.0, 32766.0]) mm | Mensajes recibidos: 414
+[INFO] [1795707922.108325670] [nodo_maestro]: RX sensores_raw: [1771, 1939, 32766, 140, 32766] mm | TX sensores: array('f', [1771.0, 1939.0, 32766.0, 140.0, 32766.0]) mm | Mensajes recibidos: 424
+[INFO] [1795707923.108958652] [nodo_maestro]: RX sensores_raw: [32766, 2032, 32766, 123, 32766] mm | TX sensores: array('f', [32766.0, 2032.0, 32766.0, 123.0, 32766.0]) mm | Mensajes recibidos: 434
+[INFO] [1795707924.159353697] [nodo_maestro]: RX sensores_raw: [1417, 1369, 32766, 134, 32766] mm | TX sensores: array('f', [1417.0, 1369.0, 32766.0, 134.0, 32766.0]) mm | Mensajes recibidos: 445
+[INFO] [1795707925.271058520] [nodo_maestro]: RX sensores_raw: [554, 2072, 32766, 160, 32766] mm | TX sensores: array('f', [554.0, 2072.0, 32766.0, 160.0, 32766.0]) mm | Mensajes recibidos: 456
+[INFO] [1795707926.271557500] [nodo_maestro]: RX sensores_raw: [1841, 1948, 32766, 150, 32766] mm | TX sensores: array('f', [1841.0, 1948.0, 32766.0, 150.0, 32766.0]) mm | Mensajes recibidos: 466
+[INFO] [1795707927.281606173] [nodo_maestro]: RX sensores_raw: [1901, 32766, 32766, 102, 32766] mm | TX sensores: array('f', [1901.0, 32766.0, 32766.0, 102.0, 32766.0]) mm | Mensajes recibidos: 476
+[INFO] [1795707928.394059635] [nodo_maestro]: RX sensores_raw: [32766, 32766, 32766, 30, 32766] mm | TX sensores: array('f', [32766.0, 32766.0, 32766.0, 30.0, 32766.0]) mm | Mensajes recibidos: 487
+[INFO] [1795707929.402957245] [nodo_maestro]: RX sensores_raw: [1908, 315, 32766, 35, 32766] mm | TX sensores:array('f', [1908.0, 315.0, 32766.0, 35.0, 32766.0]) mm | Mensajes recibidos: 497
+[INFO] [1795707929.939283473] [nodo_maestro]: TECLA RECIBIDA: 'Q'
+[WARN] [1795707929.940629290] [nodo_maestro]: ACCION: PARADA CONTROLADA
+[WARN] [1795707929.941911702] [nodo_maestro]: PARADA SOLICITADA: detener exploracion y aterrizar.
+[INFO] [1795707929.943285590] [nodo_maestro]: TX /crazyflie/estado_mision: 0
+[INFO] [1795707929.944582108] [nodo_maestro]: TX /crazyflie/orden_nodos: DETENER_SLAM
+[WARN] [1795707929.945896991] [nodo_maestro]: EXPLORACION DETENIDA. El dron permanece en vuelo.
+[INFO] [1795707929.947207544] [nodo_maestro]: TX /crazyflie/orden_nodos: DETENER_PLANIFICACION
+[INFO] [1795707929.948674934] [nodo_maestro]: Solicitud de aterrizaje enviada a P1.
+[INFO] [1795707930.114960679] [nodo_maestro]: TECLA RECIBIDA: 'Q'
+[WARN] [1795707930.116253496] [nodo_maestro]: ACCION: PARADA CONTROLADA
+[WARN] [1795707930.117483536] [nodo_maestro]: PARADA SOLICITADA: detener exploracion y aterrizar.
+[WARN] [1795707930.118663789] [nodo_maestro]: El aterrizaje ya esta en curso.
+[INFO] [1795707930.456078210] [nodo_maestro]: RX sensores_raw: [559, 1694, 32766, 42, 32766] mm | TX sensores:array('f', [559.0, 1694.0, 32766.0, 42.0, 32766.0]) mm | Mensajes recibidos: 508
+[INFO] [1795707931.465596810] [nodo_maestro]: RX sensores_raw: [1561, 435, 32766, 30, 32766] mm | TX sensores:array('f', [1561.0, 435.0, 32766.0, 30.0, 32766.0]) mm | Mensajes recibidos: 518
+[INFO] [1795707932.117486709] [nodo_maestro]: Aterrizaje ordenado por P1
+[INFO] [1795707932.485769872] [nodo_maestro]: RX sensores_raw: [32766, 343, 32766, 102, 32766] mm | TX sensores: array('f', [32766.0, 343.0, 32766.0, 102.0, 32766.0]) mm | Mensajes recibidos: 528
+[INFO] [1795707933.490581499] [nodo_maestro]: RX sensores_raw: [974, 339, 303, 97, 32766] mm | TX sensores: array('f', [974.0, 339.0, 303.0, 97.0, 32766.0]) mm | Mensajes recibidos: 538
+[INFO] [1795707934.500481507] [nodo_maestro]: RX sensores_raw: [366, 335, 32766, 98, 32766] mm | TX sensores: array('f', [366.0, 335.0, 32766.0, 98.0, 32766.0]) mm | Mensajes recibidos: 548
+[INFO] [1795707935.500732872] [nodo_maestro]: RX sensores_raw: [32766, 344, 32766, 100, 32766] mm | TX sensores: array('f', [32766.0, 344.0, 32766.0, 100.0, 32766.0]) mm | Mensajes recibidos: 558
+[INFO] [1795707936.551632083] [nodo_maestro]: RX sensores_raw: [32766, 340, 407, 97, 32766] mm | TX sensores: array('f', [32766.0, 340.0, 407.0, 97.0, 32766.0]) mm | Mensajes recibidos: 569
+[INFO] [1795707937.551834010] [nodo_maestro]: RX sensores_raw: [897, 339, 32766, 98, 32766] mm | TX sensores: array('f', [897.0, 339.0, 32766.0, 98.0, 32766.0]) mm | Mensajes recibidos: 579
+[INFO] [1795707938.562101877] [nodo_maestro]: RX sensores_raw: [1043, 346, 457, 96, 32766] mm | TX sensores: array('f', [1043.0, 346.0, 457.0, 96.0, 32766.0]) mm | Mensajes recibidos: 589
+[INFO] [1795707939.673996496] [nodo_maestro]: RX sensores_raw: [744, 335, 395, 96, 32766] mm | TX sensores: array('f', [744.0, 335.0, 395.0, 96.0, 32766.0]) mm | Mensajes recibidos: 600
+[INFO] [1795707940.674441009] [nodo_maestro]: RX sensores_raw: [739, 345, 32766, 97, 32766] mm | TX sensores: array('f', [739.0, 345.0, 32766.0, 97.0, 32766.0]) mm | Mensajes recibidos: 610
+[INFO] [1795707941.684028251] [nodo_maestro]: RX sensores_raw: [32766, 340, 278, 99, 32766] mm | TX sensores: array('f', [32766.0, 340.0, 278.0, 99.0, 32766.0]) mm | Mensajes recibidos: 620
+[INFO] [1795707942.795382183] [nodo_maestro]: RX sensores_raw: [372, 339, 32766, 97, 32766] mm | TX sensores: array('f', [372.0, 339.0, 32766.0, 97.0, 32766.0]) mm | Mensajes recibidos: 631
+[INFO] [1795707943.846486552] [nodo_maestro]: RX sensores_raw: [32766, 342, 239, 100, 32766] mm | TX sensores:array('f', [32766.0, 342.0, 239.0, 100.0, 32766.0]) mm | Mensajes recibidos: 642
+[INFO] [1795707944.958558188] [nodo_maestro]: RX sensores_raw: [32766, 341, 32766, 101, 32766] mm | TX sensores: array('f', [32766.0, 341.0, 32766.0, 101.0, 32766.0]) mm | Mensajes recibidos: 653
+[INFO] [1795707945.969925795] [nodo_maestro]: RX sensores_raw: [32766, 339, 32766, 96, 32766] mm | TX sensores: array('f', [32766.0, 339.0, 32766.0, 96.0, 32766.0]) mm | Mensajes recibidos: 663
+[INFO] [1795707947.080205196] [nodo_maestro]: RX sensores_raw: [32766, 336, 250, 98, 32766] mm | TX sensores: array('f', [32766.0, 336.0, 250.0, 98.0, 32766.0]) mm | Mensajes recibidos: 674
+[INFO] [1795707948.191558918] [nodo_maestro]: RX sensores_raw: [379, 339, 32766, 98, 32766] mm | TX sensores: array('f', [379.0, 339.0, 32766.0, 98.0, 32766.0]) mm | Mensajes recibidos: 685
+[INFO] [1795707949.241970163] [nodo_maestro]: RX sensores_raw: [32766, 337, 32766, 97, 32766] mm | TX sensores: array('f', [32766.0, 337.0, 32766.0, 97.0, 32766.0]) mm | Mensajes recibidos: 696
+[INFO] [1795707950.353741674] [nodo_maestro]: RX sensores_raw: [32766, 346, 32766, 98, 32766] mm | TX sensores: array('f', [32766.0, 346.0, 32766.0, 98.0, 32766.0]) mm | Mensajes recibidos: 707
+[INFO] [1795707951.465094628] [nodo_maestro]: RX sensores_raw: [32766, 339, 32766, 98, 32766] mm | TX sensores: array('f', [32766.0, 339.0, 32766.0, 98.0, 32766.0]) mm | Mensajes recibidos: 718
+[INFO] [1795707952.576624460] [nodo_maestro]: RX sensores_raw: [32766, 339, 32766, 97, 32766] mm | TX sensores: array('f', [32766.0, 339.0, 32766.0, 97.0, 32766.0]) mm | Mensajes recibidos: 729
+[INFO] [1795707953.687980137] [nodo_maestro]: RX sensores_raw: [32766, 347, 32766, 97, 32766] mm | TX sensores: array('f', [32766.0, 347.0, 32766.0, 97.0, 32766.0]) mm | Mensajes recibidos: 740
+[INFO] [1795707954.740085298] [nodo_maestro]: RX sensores_raw: [32766, 343, 32766, 97, 32766] mm | TX sensores: array('f', [32766.0, 343.0, 32766.0, 97.0, 32766.0]) mm | Mensajes recibidos: 751
+[INFO] [1795707955.851655560] [nodo_maestro]: RX sensores_raw: [32766, 346, 32766, 97, 32766] mm | TX sensores: array('f', [32766.0, 346.0, 32766.0, 97.0, 32766.0]) mm | Mensajes recibidos: 762
+[INFO] [1795707956.962858103] [nodo_maestro]: RX sensores_raw: [32766, 336, 32766, 97, 32766] mm | TX sensores: array('f', [32766.0, 336.0, 32766.0, 97.0, 32766.0]) mm | Mensajes recibidos: 773
+[INFO] [1795707958.073991235] [nodo_maestro]: RX sensores_raw: [380, 341, 32766, 98, 32766] mm | TX sensores: array('f', [380.0, 341.0, 32766.0, 98.0, 32766.0]) mm | Mensajes recibidos: 784
+[INFO] [1795707959.185517156] [nodo_maestro]: RX sensores_raw: [32766, 339, 32766, 98, 32766] mm | TX sensores: array('f', [32766.0, 339.0, 32766.0, 98.0, 32766.0]) mm | Mensajes recibidos: 795
+[INFO] [1795707960.246539009] [nodo_maestro]: RX sensores_raw: [32766, 347, 32766, 100, 32766] mm | TX sensores: array('f', [32766.0, 347.0, 32766.0, 100.0, 32766.0]) mm | Mensajes recibidos: 806
+[INFO] [1795707961.246380757] [nodo_maestro]: RX sensores_raw: [32766, 341, 32766, 99, 32766] mm | TX sensores: array('f', [32766.0, 341.0, 32766.0, 99.0, 32766.0]) mm | Mensajes recibidos: 816
+[INFO] [1795707962.246727509] [nodo_maestro]: RX sensores_raw: [32766, 338, 32766, 96, 32766] mm | TX sensores: array('f', [32766.0, 338.0, 32766.0, 96.0, 32766.0]) mm | Mensajes recibidos: 826
+[INFO] [1795707963.357467154] [nodo_maestro]: RX sensores_raw: [32766, 344, 32766, 97, 32766] mm | TX sensores: array('f', [32766.0, 344.0, 32766.0, 97.0, 32766.0]) mm | Mensajes recibidos: 837
+[INFO] [1795707964.468817455] [nodo_maestro]: RX sensores_raw: [379, 339, 32766, 97, 32766] mm | TX sensores: array('f', [379.0, 339.0, 32766.0, 97.0, 32766.0]) mm | Mensajes recibidos: 848
+[INFO] [1795707965.580053166] [nodo_maestro]: RX sensores_raw: [32766, 343, 32766, 96, 32766] mm | TX sensores: array('f', [32766.0, 343.0, 32766.0, 96.0, 32766.0]) mm | Mensajes recibidos: 859
+[INFO] [1795707966.630526350] [nodo_maestro]: RX sensores_raw: [32766, 341, 32766, 97, 32766] mm | TX sensores: array('f', [32766.0, 341.0, 32766.0, 97.0, 32766.0]) mm | Mensajes recibidos: 870
+[WARN] [1795707967.612840214] [nodo_maestro]: CTRL+C: solicitando parada y aterrizaje controlado.
+Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:389
+[WARN] [1795707967.614001752] [nodo_maestro]: PARADA SOLICITADA: detener exploracion y aterrizar.
+Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:389
