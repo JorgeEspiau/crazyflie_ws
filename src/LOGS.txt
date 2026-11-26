@@ -124,3 +124,31 @@ CTRL+C  : Cierre controlado
 Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:389
 [WARN] [1795707967.614001752] [nodo_maestro]: PARADA SOLICITADA: detener exploracion y aterrizar.
 Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:389
+
+
+
+
+
+
+
+
+el otro logs 
+kijoru@kijoru-pc:~/crazyflie_ws$ ros2 launch crazyflie_sensors tres_nodos.launch.py
+[INFO] [launch]: All log files can be found below /home/kijoru/.ros/log/2026-11-26-16-44-31-394623-kijoru-pc-17174
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [flight_control-1]: process started with pid [17197]
+[INFO] [exploration_node-2]: process started with pid [17199]
+[exploration_node-2] [INFO] [1795707872.530352272] [exploration_node]: Nodo de exploracion iniciado
+[flight_control-1] [INFO] [1795707872.604021250] [flight_control_node]: Conectando con Crazyflie: radio://0/80/2M/E7E7E7E7AA
+[flight_control-1] Could not save cache, no writable directory
+[flight_control-1] Could not save cache, no writable directory
+[flight_control-1] [INFO] [1795707877.578778406] [flight_control_node]: Crazyflie conectado correctamente.
+[flight_control-1] [INFO] [1795707877.581253779] [flight_control_node]: MotionCommander inicializado.
+[flight_control-1] [INFO] [1795707877.582838342] [flight_control_node]: Telemetria de pose y sensores iniciada.
+[flight_control-1] [INFO] [1795707901.165273422] [flight_control_node]: Solicitando despegue mediante MotionCommander...
+[flight_control-1] [INFO] [1795707905.273331150] [flight_control_node]: Orden de despegue completada.
+[exploration_node-2] [INFO] [1795707912.516423720] [exploration_node]: Exploracion activada
+[exploration_node-2] [INFO] [1795707929.943947710] [exploration_node]: Exploracion detenida
+[flight_control-1] [INFO] [1795707929.950333865] [flight_control_node]: Solicitando aterrizaje mediante MotionCommander...
+[flight_control-1] [INFO] [1795707931.959394506] [flight_control_node]: Aterrizaje completado.
+[flight_control-1] Got link error callback [Too many packets lost] in state [2]
