@@ -14,13 +14,13 @@ def generate_launch_description():
     )
 
     # P2: nodo maestro y distribucion de sensores
-    nodo_p2 = Node(
-        package='crazyflie_sensors',
-        executable='nodo_sensores',
-        name='nodo_maestro',
-        output='screen',
-        emulate_tty=True,
-    )
+    #nodo_p2 = Node(
+    #    package='crazyflie_sensors',
+     #   executable='nodo_sensores',
+      #  name='nodo_maestro',
+       # output='screen',
+        #emulate_tty=True,
+    #)
 
     # P3: exploracion con regla de la mano derecha
     nodo_p3 = Node(
@@ -32,6 +32,6 @@ def generate_launch_description():
 
     return LaunchDescription([
         nodo_p1,
-        nodo_p2,
+        #nodo_p2,
         nodo_p3,
     ])
