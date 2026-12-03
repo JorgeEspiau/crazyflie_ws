@@ -30,13 +30,13 @@ FRECUENCIA_LOG_SENSORES = 100  # ms
 
 ENABLE_AUTONOMOUS_MOTION = True
 
-# Limites conservadores para la primera integracion P3 -> P1.
-MAX_LINEAR_SPEED = 0.20        # m/s, rapidez horizontal total
-MAX_YAW_RATE_RAD_S = 0.50      # rad/s recibido en Twist.angular.z
+MAX_LINEAR_SPEED = 0.25        # m/s, rapidez horizontal total
+MAX_YAW_RATE_RAD_S = 0.60      # rad/s recibido en Twist.angular.z
 
-# MotionCommander actualiza sus setpoints aproximadamente a 5 Hz.
-MC_SETPOINT_PERIOD = 0.20      # s
+# Control a 20 Hz para anclaje de posicion preciso al frenar y girar
+MC_SETPOINT_PERIOD = 0.05      # s
 CMD_VEL_TIMEOUT = 0.80         # s sin mensajes de P3 -> hover
+KP_POSITION_HOLD = 1.8         # ganancia para clavar (x, y) al detenerse/girar
 
 
 class FlightControlNode(Node):
@@ -65,7 +65,6 @@ class FlightControlNode(Node):
             10
         )
 
-        # P3 publica Twist y P1 lo ejecuta mediante MotionCommander.
         self.create_subscription(
             Twist,
             "/crazyflie/cmd_vel",
@@ -111,6 +110,11 @@ class FlightControlNode(Node):
         self.last_cmd_log_time = 0.0
         self.warned_cmd_before_takeoff = False
 
+        # Anclaje de posicion (x, y) cuando vx=0 y vy=0 (frenado o giro).
+        self.position_locked = False
+        self.lock_x = 0.0
+        self.lock_y = 0.0
+
         self.conectar_dron()
 
         # Control de movimiento y watchdog a 20 Hz.
@@ -140,7 +144,6 @@ class FlightControlNode(Node):
             self.scf.open_link()
             self.cf = self.scf.cf
 
-            # Una sola instancia de MotionCommander para todo el vuelo.
             self.mc = MotionCommander(self.scf)
 
             # ------------------------- LOG DE POSE -------------------------
@@ -289,21 +292,20 @@ class FlightControlNode(Node):
             )
             return
 
-        # Limitar la rapidez horizontal total, no cada eje por separado.
         speed_xy = math.hypot(vx, vy)
         if speed_xy > MAX_LINEAR_SPEED:
             scale = MAX_LINEAR_SPEED / speed_xy
             vx *= scale
             vy *= scale
 
-        # Twist.angular.z está en rad/s; MotionCommander espera grados/s.
+        # En MotionCommander.start_linear_motion, rate_yaw > 0 gira a la
+        # izquierda (CCW), igual que Twist.angular.z en ROS.
         yaw_rate_rad_s = max(
             -MAX_YAW_RATE_RAD_S,
             min(MAX_YAW_RATE_RAD_S, yaw_rate_rad_s)
         )
         yaw_rate_deg_s = math.degrees(yaw_rate_rad_s)
 
-        # La exploracion es horizontal: no modificamos la altura.
         self.latest_cmd_vel = (vx, vy, yaw_rate_deg_s)
         self.last_cmd_vel_time = time.monotonic()
         self.cmd_vel_dirty = True
@@ -339,6 +341,7 @@ class FlightControlNode(Node):
                 self.cmd_vel_dirty = False
                 self.last_cmd_vel_time = None
                 self.motion_active = False
+                self.position_locked = False
                 self.last_motion_update = time.monotonic()
 
                 response.success = True
@@ -375,6 +378,7 @@ class FlightControlNode(Node):
                 self.aterrizando = True
                 self.cmd_vel_dirty = False
                 self.last_cmd_vel_time = None
+                self.position_locked = False
 
                 self.get_logger().info(
                     "Solicitando aterrizaje mediante MotionCommander..."
@@ -405,6 +409,22 @@ class FlightControlNode(Node):
 
     # ========================= CONTROL Y WATCHDOG =========================
 
+    def compute_position_hold_velocities(self):
+        """
+        Calcula micro-velocidades (vx, vy) en el marco local del dron
+        para mantenerlo clavado en (self.lock_x, self.lock_y).
+        """
+        err_x = self.lock_x - self.x
+        err_y = self.lock_y - self.y
+
+        yaw_rad = math.radians(self.yaw)
+        err_forward = err_x * math.cos(yaw_rad) + err_y * math.sin(yaw_rad)
+        err_left = -err_x * math.sin(yaw_rad) + err_y * math.cos(yaw_rad)
+
+        vx_corr = max(-0.20, min(0.20, KP_POSITION_HOLD * err_forward))
+        vy_corr = max(-0.20, min(0.20, KP_POSITION_HOLD * err_left))
+        return vx_corr, vy_corr
+
     def control_callback(self):
         if not self.conectado or not self.volando or self.aterrizando:
             return
@@ -414,8 +434,7 @@ class FlightControlNode(Node):
 
         now = time.monotonic()
 
-        # Si P3 deja de publicar, ordenar hover en vez de mantener
-        # indefinidamente la ultima velocidad recibida.
+        # Watchdog: si P3 deja de publicar, detener y anclar posicion.
         if self.last_cmd_vel_time is not None:
             if now - self.last_cmd_vel_time > CMD_VEL_TIMEOUT:
                 if self.motion_active:
@@ -434,39 +453,49 @@ class FlightControlNode(Node):
                         )
 
                 self.motion_active = False
+                self.position_locked = False
                 self.cmd_vel_dirty = False
                 self.last_cmd_vel_time = None
                 return
 
-        if not self.cmd_vel_dirty:
+        vx, vy, yaw_rate_deg_s = self.latest_cmd_vel
+        linear_is_zero = (abs(vx) < 1e-4 and abs(vy) < 1e-4)
+
+        # Si no hay nuevo mensaje y no estamos en anclaje continuo, salir.
+        if not self.cmd_vel_dirty and not (linear_is_zero and self.position_locked):
             return
 
-        # No saturar la cola interna de MotionCommander.
         if now - self.last_motion_update < MC_SETPOINT_PERIOD:
             return
-
-        vx, vy, yaw_rate_deg_s = self.latest_cmd_vel
 
         try:
             with self.flight_lock:
                 if not self.volando or self.aterrizando:
                     return
 
-                is_zero = (
-                    abs(vx) < 1e-4
-                    and abs(vy) < 1e-4
-                    and abs(yaw_rate_deg_s) < 1e-3
-                )
+                if linear_is_zero:
+                    # Congelar coordenadas exactas al pasar a frenado o giro.
+                    if not self.position_locked:
+                        self.lock_x = self.x
+                        self.lock_y = self.y
+                        self.position_locked = True
 
-                if is_zero:
-                    if self.motion_active:
-                        self.mc.stop()
-                    self.motion_active = False
+                    vx_corr, vy_corr = self.compute_position_hold_velocities()
+
+                    self.mc.start_linear_motion(
+                        vx_corr,
+                        vy_corr,
+                        0.0,
+                        yaw_rate_deg_s
+                    )
+                    self.motion_active = True
                 else:
+                    # En desplazamiento lineal, liberar anclaje y aplicar velocidad.
+                    self.position_locked = False
                     self.mc.start_linear_motion(
                         vx,
                         vy,
-                        0.0,  # Mantener altura
+                        0.0,
                         yaw_rate_deg_s
                     )
                     self.motion_active = True
@@ -480,7 +509,8 @@ class FlightControlNode(Node):
                     "P3 -> MotionCommander: "
                     f"vx={vx:.3f} m/s, "
                     f"vy={vy:.3f} m/s, "
-                    f"yaw={yaw_rate_deg_s:.1f} deg/s"
+                    f"yaw={yaw_rate_deg_s:.1f} deg/s | "
+                    f"lock={self.position_locked}"
                 )
 
         except Exception as e:
@@ -504,6 +534,7 @@ class FlightControlNode(Node):
                 with self.flight_lock:
                     self.cmd_vel_dirty = False
                     self.last_cmd_vel_time = None
+                    self.position_locked = False
                     self.mc.land()
                     self.volando = False
                     self.aterrizando = False
