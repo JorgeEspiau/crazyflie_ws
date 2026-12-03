@@ -15,8 +15,8 @@ class ExplorationNode(Node):
         super().__init__("exploration_node")
 
         # Parametros de exploracion
-        self.DISTANCIA_FRONTAL = 300.0
-        self.DISTANCIA_LATERAL = 400.0
+        self.DISTANCIA_FRONTAL = 100.0
+        self.DISTANCIA_LATERAL = 100.0
 
         self.VELOCIDAD_AVANCE = 0.15
         self.VELOCIDAD_GIRO = 0.5
